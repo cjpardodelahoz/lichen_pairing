@@ -376,8 +376,14 @@ fig_facing <- ggplot() +
 plot_width_cm <- 8.5
 plot_height_cm <- 10.93
 
-ggsave(output_pdf, fig_facing, width = plot_width_cm, height = plot_height_cm,
-       units = "cm", bg = "white")
+ggsave(
+  filename = output_pdf,
+  plot = fig_facing,
+  width = plot_width_cm,
+  height = plot_height_cm,
+  units = "cm",
+  bg = "white"
+)
 
 cat("Wrote:", output_pdf, "\n")
 cat("Peltigera taxa:", length(pelt_taxa), "Nostoc OTUs:", length(nostoc_taxa), "\n")

@@ -281,7 +281,13 @@ clonality_plot <- plot_df %>%
   custom_theme +
   theme(legend.position = "none")
 
-ggsave(output_pdf, clonality_plot, units = "cm", width = 8, height = 10)
+ggsave(
+  filename = output_pdf,
+  plot = clonality_plot,
+  width = 8,
+  height = 10,
+  units = "cm"
+)
 
 cat("Wrote:", output_pdf, "\n")
 cat("Wrote:", output_table, "\n")

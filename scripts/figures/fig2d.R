@@ -259,11 +259,13 @@ tabledir <- "results/tables"
 dir.create(outdir, recursive = TRUE, showWarnings = FALSE)
 dir.create(tabledir, recursive = TRUE, showWarnings = FALSE)
 
-ggsave(module_connectivity_plot,
-       filename = file.path(outdir, "fig2d.pdf"),
-       width = 10,
-       height = 9,
-       units = "cm")
+ggsave(
+  filename = file.path(outdir, "fig2d.pdf"),
+  plot = module_connectivity_plot,
+  width = 10,
+  height = 9,
+  units = "cm"
+)
 
 write_csv(module_cooccurrence,
           file.path(tabledir, "fig2d_module_connectivity_overlap.csv"))

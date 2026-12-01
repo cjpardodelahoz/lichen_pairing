@@ -2,8 +2,10 @@
 
 ##### LOAD REQUIRED LIBRARIES #####
 
-library(readxl)
-library(tidyverse)
+suppressPackageStartupMessages({
+  library(readxl)
+  library(tidyverse)
+})
 
 ##### READ SUPPLEMENTARY DATA #####
 
@@ -179,11 +181,13 @@ coo_vs_inter_plot <- coo_vs_inter_data %>%
 outdir <- "results/fig1"
 dir.create(outdir, recursive = TRUE, showWarnings = FALSE)
 
-ggsave(coo_vs_inter_plot,
-       filename = file.path(outdir, "fig1c.pdf"),
-       width = 12,
-       height = 12,
-       units = "cm")
+ggsave(
+  filename = file.path(outdir, "fig1c.pdf"),
+  plot = coo_vs_inter_plot,
+  width = 12,
+  height = 12,
+  units = "cm"
+)
 
 cat("Wrote:", file.path(outdir, "fig1c.pdf"), "\n")
 cat("Wrote pair table: data/tables/fig1c_pair_cooccurrence_interaction.csv\n")

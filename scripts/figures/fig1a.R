@@ -1,15 +1,19 @@
 #!/usr/bin/env Rscript
 
-##### LOAD PACKAGES AND CUSTOM FUNCTIONS #####
+##### LOAD REQUIRED LIBRARIES #####
 
-library(readxl)
-library(sf)
-library(terra)
-library(ggspatial)
-library(ggplot2)
-library(dplyr)
-library(readr)
-library(ggnewscale)
+suppressPackageStartupMessages({
+  library(readxl)
+  library(sf)
+  library(terra)
+  library(ggspatial)
+  library(ggplot2)
+  library(dplyr)
+  library(readr)
+  library(ggnewscale)
+})
+
+##### DEFINE CUSTOM FUNCTIONS #####
 
 # Function to transform coordinates to the Alberta shapefile CRS.
 transform_crs <- function(lat_long_df) {
@@ -112,11 +116,13 @@ map_with_all_sites <- base_map +
 outdir <- "results/fig1"
 dir.create(outdir, recursive = TRUE, showWarnings = FALSE)
 
-ggsave(map_with_all_sites,
-       filename = file.path(outdir, "fig1a.pdf"),
-       width = 13,
-       height = 14,
-       units = "cm")
+ggsave(
+  filename = file.path(outdir, "fig1a.pdf"),
+  plot = map_with_all_sites,
+  width = 13,
+  height = 14,
+  units = "cm"
+)
 
 cat("Wrote:", file.path(outdir, "fig1a.pdf"), "\n")
 cat("Wrote regional sampling table: data/tables/fig1a_regional_sampling_sites.csv\n")

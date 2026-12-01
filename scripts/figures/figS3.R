@@ -356,7 +356,14 @@ p <- gheatmap(
     plot.margin = margin(8, 8, 42, 22)
   )
 
-ggsave(output_pdf, p, width = 8.5, height = 10.5, units = "in", bg = "white")
+ggsave(
+  filename = output_pdf,
+  plot = p,
+  width = 8.5,
+  height = 10.5,
+  units = "in",
+  bg = "white"
+)
 
 cat("Wrote:", output_pdf, "\n")
 cat("Nostoc OTUs in tree:", length(otu_in_tree), "\n")

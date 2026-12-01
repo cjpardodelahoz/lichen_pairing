@@ -205,5 +205,11 @@ tabledir <- "data/tables"
 dir.create(outdir, recursive = TRUE, showWarnings = FALSE)
 dir.create(tabledir, recursive = TRUE, showWarnings = FALSE)
 
-ggsave(p, filename = file.path(outdir, "fig2a.pdf"), width = 20, height = 11, units = "cm")
+ggsave(
+  filename = file.path(outdir, "fig2a.pdf"),
+  plot = p,
+  width = 20,
+  height = 11,
+  units = "cm"
+)
 cat("Wrote:", file.path(outdir, "fig2a.pdf"), "\n")

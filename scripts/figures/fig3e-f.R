@@ -441,7 +441,13 @@ nostoc_plot <- make_partner_plot(
 combined_plot <- pelt_plot | nostoc_plot
 combined_plot <- combined_plot + plot_annotation(tag_levels = "a")
 
-ggsave(output_pdf, combined_plot, width = 14, height = 9, units = "in")
+ggsave(
+  filename = output_pdf,
+  plot = combined_plot,
+  width = 14,
+  height = 9,
+  units = "in"
+)
 
 cat("Wrote partner-overlap table:", output_table, "\n")
 cat("Wrote combined Fig. 3e-f plot:", output_pdf, "\n")

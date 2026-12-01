@@ -213,20 +213,30 @@ combined_plot <- (peltigera_panels[[1]] | peltigera_panels[[2]] |
 outdir <- "results/figS2"
 dir.create(outdir, recursive = TRUE, showWarnings = FALSE)
 
-ggsave(combined_plot,
-       filename = file.path(outdir, "figS2.pdf"),
-       width = 34,
-       height = 18,
-       units = "cm")
+ggsave(
+  filename = file.path(outdir, "figS2.pdf"),
+  plot = combined_plot,
+  width = 34,
+  height = 18,
+  units = "cm"
+)
 
 panel_names <- c("mat", "map", "elevation", "conifer")
 for (i in seq_along(panel_names)) {
-  ggsave(peltigera_panels[[i]],
-         filename = file.path(outdir, paste0("peltigera_", panel_names[i], ".pdf")),
-         width = 10, height = 12, units = "cm")
-  ggsave(nostoc_panels[[i]],
-         filename = file.path(outdir, paste0("nostoc_", panel_names[i], ".pdf")),
-         width = 10, height = 12, units = "cm")
+  ggsave(
+    filename = file.path(outdir, paste0("peltigera_", panel_names[i], ".pdf")),
+    plot = peltigera_panels[[i]],
+    width = 10,
+    height = 12,
+    units = "cm"
+  )
+  ggsave(
+    filename = file.path(outdir, paste0("nostoc_", panel_names[i], ".pdf")),
+    plot = nostoc_panels[[i]],
+    width = 10,
+    height = 12,
+    units = "cm"
+  )
 }
 
 cat("Wrote:", file.path(outdir, "figS2.pdf"), "\n")

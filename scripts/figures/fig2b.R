@@ -225,10 +225,12 @@ combined_plot <- patchwork::wrap_plots(module_panels, ncol = 4, guides = "collec
 outdir <- "results/fig2"
 dir.create(outdir, recursive = TRUE, showWarnings = FALSE)
 
-ggsave(combined_plot,
-       filename = file.path(outdir, "fig2b.pdf"),
-       width = 34,
-       height = 11,
-       units = "cm")
+ggsave(
+  filename = file.path(outdir, "fig2b.pdf"),
+  plot = combined_plot,
+  width = 34,
+  height = 11,
+  units = "cm"
+)
 
 cat("Wrote:", file.path(outdir, "fig2b.pdf"), "\n")

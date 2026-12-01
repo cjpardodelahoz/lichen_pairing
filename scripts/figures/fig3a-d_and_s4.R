@@ -325,10 +325,20 @@ dir.create(out_fig3, recursive = TRUE, showWarnings = FALSE)
 dir.create(out_figS4, recursive = TRUE, showWarnings = FALSE)
 dir.create(out_tables, recursive = TRUE, showWarnings = FALSE)
 
-ggsave(file.path(out_fig3, "fig3a-d.pdf"), fig3,
-       width = 24, height = 16, units = "cm")
-ggsave(file.path(out_figS4, "figS4.pdf"), figS4,
-       width = 24, height = 16, units = "cm")
+ggsave(
+  filename = file.path(out_fig3, "fig3a-d.pdf"),
+  plot = fig3,
+  width = 24,
+  height = 16,
+  units = "cm"
+)
+ggsave(
+  filename = file.path(out_figS4, "figS4.pdf"),
+  plot = figS4,
+  width = 24,
+  height = 16,
+  units = "cm"
+)
 
 write_csv(env_axis_tests,
           file.path(out_tables, "fig3a-d_and_s4_env_axis_tests.csv"))

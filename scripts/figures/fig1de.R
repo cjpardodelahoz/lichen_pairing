@@ -144,11 +144,13 @@ tabledir <- "data/tables"
 dir.create(outdir, recursive = TRUE, showWarnings = FALSE)
 dir.create(tabledir, recursive = TRUE, showWarnings = FALSE)
 
-ggsave(combined_plot,
-       filename = file.path(outdir, "fig1de.pdf"),
-       width = 12,
-       height = 27,
-       units = "cm")
+ggsave(
+  filename = file.path(outdir, "fig1de.pdf"),
+  plot = combined_plot,
+  width = 12,
+  height = 27,
+  units = "cm"
+)
 
 write_csv(peltigera_summary,
           file.path(tabledir, "fig1d_peltigera_occurrence_partners.csv"))

@@ -1,5 +1,7 @@
 #!/usr/bin/env Rscript
 
+##### LOAD REQUIRED LIBRARIES #####
+
 suppressPackageStartupMessages({
   library(tidyverse)
   library(readxl)
@@ -323,7 +325,13 @@ p <- plot_df %>%
   coord_flip() +
   custom_theme
 
-ggsave(output_pdf, p, width = 12, height = 12, units = "cm")
+ggsave(
+  filename = output_pdf,
+  plot = p,
+  width = 12,
+  height = 12,
+  units = "cm"
+)
 
 cat("Wrote:", output_pdf, "\n")
 cat("Wrote:", output_table, "\n")

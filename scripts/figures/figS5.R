@@ -11,6 +11,7 @@ suppressPackageStartupMessages({
   library(ggtree)
   library(ggnewscale)
   library(ggtreeExtra)
+  library(patchwork)
 })
 
 ##### INPUTS AND OUTPUTS #####
@@ -166,11 +167,16 @@ shape_plot <- shape_matrix %>%
     plot.margin = margin(t = 5.5, r = 5.5, b = 5.5, l = 0)
   )
 
-library(patchwork)
 combined_plot <- base_tree_plot + patchwork::plot_spacer() + shape_plot +
   plot_layout(widths = c(1.55, 0.10, 2.15))
 
-ggsave(output_pdf, combined_plot, width = 14, height = 10, units = "in")
+ggsave(
+  filename = output_pdf,
+  plot = combined_plot,
+  width = 14,
+  height = 10,
+  units = "in"
+)
 
 cat("Wrote:", output_pdf, "\n")
 cat("Wrote:", output_table, "\n")

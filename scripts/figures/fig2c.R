@@ -290,11 +290,13 @@ tabledir <- "results/tables"
 dir.create(outdir, recursive = TRUE, showWarnings = FALSE)
 dir.create(tabledir, recursive = TRUE, showWarnings = FALSE)
 
-ggsave(combined_plot,
-       filename = file.path(outdir, "fig2c.pdf"),
-       width = 22,
-       height = 10,
-       units = "cm")
+ggsave(
+  filename = file.path(outdir, "fig2c.pdf"),
+  plot = combined_plot,
+  width = 22,
+  height = 10,
+  units = "cm"
+)
 
 write_csv(permanova_table,
           file.path(tabledir, "fig2c_permanova.csv"))

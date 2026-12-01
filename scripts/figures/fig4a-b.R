@@ -420,7 +420,13 @@ panel_b <- make_obs_exp_plot(
 )
 
 combined <- (panel_a / panel_b) + plot_annotation(tag_levels = "a")
-ggsave(output_pdf, combined, width = 8, height = 11, units = "in")
+ggsave(
+  filename = output_pdf,
+  plot = combined,
+  width = 8,
+  height = 11,
+  units = "in"
+)
 
 cat("Wrote:", output_pdf, "\n")
 cat("Wrote:", output_regional_table, "\n")

@@ -1,21 +1,28 @@
 #!/usr/bin/env bash
+# Create the project environment and install its pinned R plotting stack.
+# Stop immediately on failed commands, unset variables, or pipeline errors.
 set -euo pipefail
 
+# Resolve paths from this script so it can be launched from any directory.
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 environment_file="$repo_root/scripts/software/environment.yml"
+# An optional first argument lets users create the same spec under another name.
 environment_name="${1:-lichen_pairing}"
 r_setup="$repo_root/scripts/software/install_exact_r_plotting_stack.R"
+# Pin the bootstrap binary; allow an explicit override when required.
 micromamba_version="${MICROMAMBA_VERSION:-2.10.0}"
 user_bin_dir="$HOME/.local/bin"
 
 cd "$repo_root"
 
+# Prefer an installation on PATH, then look for the prior user-local install.
 micromamba_bin="$(command -v micromamba || true)"
 if [[ -z "$micromamba_bin" && -x "$user_bin_dir/micromamba" ]]; then
   micromamba_bin="$user_bin_dir/micromamba"
 fi
 
 if [[ -z "$micromamba_bin" ]]; then
+  # Map supported host/CPU combinations to the official binary archive names.
   case "$(uname -s):$(uname -m)" in
     Darwin:arm64) platform="osx-arm64" ;;
     Darwin:x86_64) platform="osx-64" ;;
@@ -35,6 +42,7 @@ if [[ -z "$micromamba_bin" ]]; then
   done
 
   temp_dir="$(mktemp -d "${TMPDIR:-/tmp}/micromamba-install.XXXXXX")"
+  # Keep the downloaded archive and extracted binary temporary until installation.
   trap 'rm -rf "$temp_dir"' EXIT
   archive="$temp_dir/micromamba.tar.bz2"
   download_url="https://micro.mamba.pm/api/micromamba/${platform}/${micromamba_version}"
@@ -49,6 +57,7 @@ if [[ -z "$micromamba_bin" ]]; then
     exit 1
   fi
 
+  # Install only for this user; no administrator privileges or shell edits needed.
   mkdir -p "$user_bin_dir"
   install -m 0755 "$temp_dir/bin/micromamba" "$user_bin_dir/micromamba"
   micromamba_bin="$user_bin_dir/micromamba"
@@ -61,6 +70,7 @@ if [[ -z "$micromamba_bin" ]]; then
   echo "Installed micromamba $installed_version at $micromamba_bin"
 fi
 
+# Create a fresh prefix or bring an existing one in sync with the manifest.
 if "$micromamba_bin" env list | awk '{print $1}' | grep -Fxq "$environment_name"; then
   echo "Updating existing environment: $environment_name"
   "$micromamba_bin" update -y -n "$environment_name" -f "$environment_file"
@@ -69,6 +79,7 @@ else
   "$micromamba_bin" create -y -n "$environment_name" -f "$environment_file"
 fi
 
+# Install and verify the exact R tree-plotting packages after conda setup.
 "$micromamba_bin" run -n "$environment_name" Rscript "$r_setup"
 
 echo "Environment '$environment_name' is ready."
