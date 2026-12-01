@@ -16,7 +16,7 @@ its_haplotype_file <- "data/tables/its_multiscale_haplotypes.tsv"
 rbclx_haplotype_file <- "data/tables/rbclx_multiscale_haplotypes.tsv"
 output_pdf <- "results/fig4/fig4c.pdf"
 output_table <- "results/tables/fig4c_clonality.csv"
-regional_clonality_cache <- "results/tables/fig4c_regional_clonality_pseudoreplicates.csv"
+regional_clonality_cache <- "data/rdatasets/fig4c_regional_clonality_pseudoreplicates.csv"
 
 if (!file.exists(regional_file)) stop("Missing data/SupplementaryData.xlsx")
 if (!file.exists(its_haplotype_file)) stop("Missing data/tables/its_multiscale_haplotypes.tsv")

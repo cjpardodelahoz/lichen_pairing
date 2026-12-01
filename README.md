@@ -24,7 +24,7 @@ See [data/README.md](data/README.md) for preprocessed input descriptions.
 
 ## Reproduce results
 
-Run every figure script:
+Run every figure script (~10 minutes):
 
 ```bash
 scripts/software/run_all_figures.sh

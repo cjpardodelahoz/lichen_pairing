@@ -27,8 +27,6 @@ Some of the analyses rely on computationally intensive simulations or MCMC sampl
 - `rdatasets/fig2_network.RData` — Precomputed *Peltigera–Nostoc* interaction matrix, module assignments, and network metrics.
 - `rdatasets/gjam_output.RData` — Preprocessed joint-species GJAM model output.
 - `rdatasets/phyloseq_objects_scrub.RData` — Scrubbed phyloseq site objects used for environmental and thallus detection plots.
-- `rdatasets/fig4a-b_simulation_results.RDS` — Cached results from the 20,000 regional and local simulation runs used by Fig. 4a-b. The script regenerates this file if absent or incompatible.
-- `rdatasets/fig4c_regional_clonality_pseudoreplicates.csv` — 1,000 regional pseudoreplicates per eligible Peltigera species used by Fig. 4c.
 - `rdatasets/fig4a-b_simulation_results.RDS` — Precomputed 20,000-simulation results for the Fig. 4 regional and local expected-versus-observed analyses.
 - `rdatasets/fig4c_regional_clonality_pseudoreplicates.csv` — Precomputed 1,000 regional pseudoreplicates per eligible *Peltigera* species used by Fig. 4c.
 

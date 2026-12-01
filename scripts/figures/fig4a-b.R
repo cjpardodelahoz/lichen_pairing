@@ -23,6 +23,7 @@ map_file <- "data/gis/climate_variables_2024/MAP.tif"
 output_pdf <- "results/fig4/fig4a-b.pdf"
 output_regional_table <- "results/tables/fig4a_regional_expected_vs_observed.csv"
 output_local_table <- "results/tables/fig4b_local_expected_vs_observed.csv"
+simulation_cache <- "data/rdatasets/fig4a-b_simulation_results.RDS"
 
 if (!file.exists(regional_file)) stop("Missing data/SupplementaryData.xlsx")
 if (!file.exists(phyloseq_file)) stop("Missing data/rdatasets/phyloseq_objects_scrub.RData")
@@ -238,12 +239,14 @@ fit_one_otu <- function(otu_name, regional_df, local_df, n_sims = 20000) {
     p_two_sided = p_two, model_status = "ok")
 }
 
-regional_results <- map_dfr(eligible_otus, ~ fit_one_otu(.x, regional_model_data,
-                                                            local_env_otu_site,
-                                                            n_sims = 20000)) %>%
-  mutate(deviation = observed_local_env_sites - expected_local_env_sites,
-         p_fdr = p.adjust(p_two_sided, method = "fdr"))
-write_csv(regional_results, output_regional_table)
+load_simulation_cache <- function(cache_file, regional_ids, local_ids) {
+  if (!file.exists(cache_file)) return(NULL)
+  cache <- tryCatch(readRDS(cache_file), error = function(e) NULL)
+  if (is.null(cache)) return(NULL)
+  if (!all(c("regional_results", "local_results", "eligible_otus", "local_otus") %in% names(cache))) return(NULL)
+  if (!setequal(cache$eligible_otus, regional_ids) || !setequal(cache$local_otus, local_ids)) return(NULL)
+  cache
+}
 
 ##### PANEL B: LOCAL THALLUS FREQUENCY VS. FREE-LIVING DETECTION #####
 
@@ -338,10 +341,32 @@ fit_local_vs_env <- function(otu_name, df, n_sims = 20000) {
          p_two_sided = p_two)
 }
 
-local_results <- map_dfr(local_otus, ~ fit_local_vs_env(.x, local2_data_combined,
-                                                        n_sims = 20000)) %>%
-  mutate(deviation = observed_quadrant_detections - expected_quadrant_detections,
-         p_fdr = p.adjust(p_two_sided, method = "fdr"))
+sim_cache <- load_simulation_cache(simulation_cache, eligible_otus, sort(local_otus))
+
+if (!is.null(sim_cache)) {
+  cat("Using precomputed 20,000-simulation cache:", simulation_cache, "\n")
+  regional_results <- sim_cache$regional_results
+  local_results <- sim_cache$local_results
+} else {
+  cat("Simulation cache missing or incomplete; regenerating 20,000 simulations...\n")
+  regional_results <- map_dfr(eligible_otus, ~ fit_one_otu(.x, regional_model_data,
+                                                              local_env_otu_site,
+                                                              n_sims = 20000)) %>%
+    mutate(deviation = observed_local_env_sites - expected_local_env_sites,
+           p_fdr = p.adjust(p_two_sided, method = "fdr"))
+  local_results <- map_dfr(local_otus, ~ fit_local_vs_env(.x, local2_data_combined,
+                                                          n_sims = 20000)) %>%
+    mutate(deviation = observed_quadrant_detections - expected_quadrant_detections,
+           p_fdr = p.adjust(p_two_sided, method = "fdr"))
+
+  saveRDS(list(regional_results = regional_results,
+               local_results = local_results,
+               eligible_otus = eligible_otus,
+               local_otus = local_otus),
+          simulation_cache)
+}
+
+write_csv(regional_results, output_regional_table)
 write_csv(local_results, output_local_table)
 
 ##### PLOT OBSERVED-VS-EXPECTED DETECTIONS #####
